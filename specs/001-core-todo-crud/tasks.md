@@ -22,9 +22,9 @@ description: "Task list for Phase I – In-Memory Todo Console Application"
 
 **Checkpoint**: Project skeleton ready; all src/ and tests/ directories exist; can import modules
 
-- [ ] T001 Create project directory structure per plan.md in src/ (models, storage, service, cli, main)
-- [ ] T002 [P] Initialize tests/ directory with __init__.py for test discovery
-- [ ] T003 [P] Create README.md with project overview, running instructions, and architecture diagram
+- [x] T001 Create project directory structure per plan.md in src/ (models, storage, service, cli, main)
+- [x] T002 [P] Initialize tests/ directory with __init__.py for test discovery
+- [x] T003 [P] Create README.md with project overview, running instructions, and architecture diagram
 
 ---
 
@@ -34,8 +34,8 @@ description: "Task list for Phase I – In-Memory Todo Console Application"
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T004 Implement Task dataclass in src/models.py (id: int, title: str, completed: bool = False)
-- [ ] T005 [P] Implement TaskStorage class in src/storage.py with:
+- [x] T004 Implement Task dataclass in src/models.py (id: int, title: str, completed: bool = False)
+- [x] T005 [P] Implement TaskStorage class in src/storage.py with:
   - `__init__()` method initializing empty tasks list and next_id counter
   - `add_task(task: Task) -> Task` with auto-generated sequential IDs
   - `get_all_tasks() -> list[Task]` returning all tasks in order
@@ -45,7 +45,7 @@ description: "Task list for Phase I – In-Memory Todo Console Application"
   - `delete_task(id: int) -> bool` returning success
   - `mark_complete(id: int) -> bool` returning success
   - `mark_incomplete(id: int) -> bool` returning success
-- [ ] T006 [P] Implement TaskService class in src/service.py with:
+- [x] T006 [P] Implement TaskService class in src/service.py with:
   - `__init__(storage: TaskStorage)` taking storage dependency
   - `add_task(title: str) -> tuple[bool, Task | None, str]` validating and creating tasks
   - `list_tasks() -> list[Task]` delegating to storage
@@ -53,7 +53,7 @@ description: "Task list for Phase I – In-Memory Todo Console Application"
   - `delete_task(id: int) -> tuple[bool, str]` returning success and available IDs on failure
   - `mark_complete(id: int) -> tuple[bool, Task | None, str]` with validation
   - `mark_incomplete(id: int) -> tuple[bool, Task | None, str]` with validation
-- [ ] T007 [P] Implement TodoCLI class in src/cli.py with:
+- [x] T007 [P] Implement TodoCLI class in src/cli.py with:
   - `__init__(service: TaskService)` taking service dependency
   - `display_menu() -> None` printing main menu with 6 options (1-6)
   - `run() -> None` implementing main loop until exit
@@ -62,7 +62,7 @@ description: "Task list for Phase I – In-Memory Todo Console Application"
   - `prompt_for_title(action: str) -> str` getting user input for task title
   - `prompt_for_id() -> int | None` validating numeric ID input
   - `display_message(message: str) -> None` printing messages to user
-- [ ] T008 Implement entry point in src/main.py:
+- [x] T008 Implement entry point in src/main.py:
   - `def main() -> None:` creating storage → service → cli and starting cli.run()
   - `if __name__ == "__main__": main()` guard for direct execution
 
@@ -85,44 +85,44 @@ description: "Task list for Phase I – In-Memory Todo Console Application"
 
 ### Implementation for User Story 1
 
-- [ ] T009 [US1] Implement `add_task()` menu option in src/cli.py:
+- [x] T009 [US1] Implement `add_task()` menu option in src/cli.py:
   - Prompt user for task title
   - Call service.add_task(title)
   - Display success message with task ID or error message
   - Return to menu on success or allow retry on error
 
-- [ ] T010 [US1] Implement `view_tasks()` menu option in src/cli.py:
+- [x] T010 [US1] Implement `view_tasks()` menu option in src/cli.py:
   - Call service.list_tasks()
   - Display "No tasks yet" if empty
   - Display each task with format: `[status] Task #ID: title`
   - Status: `[ ]` for incomplete, `[X]` for complete
   - Return to menu
 
-- [ ] T011 [US1] Implement `mark_complete()` menu option in src/cli.py:
+- [x] T011 [US1] Implement `mark_complete()` menu option in src/cli.py:
   - Prompt user for task ID
   - Call service.mark_complete(id)
   - Display success message or error message with available IDs
   - Return to menu
 
-- [ ] T012 [US1] Implement `update_task()` menu option in src/cli.py:
+- [x] T012 [US1] Implement `update_task()` menu option in src/cli.py:
   - Prompt user for task ID to update
   - Prompt for new title
   - Call service.update_task(id, title)
   - Display success message or error message
   - Return to menu
 
-- [ ] T013 [US1] Implement `delete_task()` menu option in src/cli.py:
+- [x] T013 [US1] Implement `delete_task()` menu option in src/cli.py:
   - Prompt user for task ID to delete
   - Call service.delete_task(id)
   - Display success message with remaining count or error message
   - Return to menu
 
-- [ ] T014 [US1] Implement `exit()` menu option in src/cli.py:
+- [x] T014 [US1] Implement `exit()` menu option in src/cli.py:
   - Display "Goodbye!"
   - Return False from handle_choice() to exit loop
   - Terminate application cleanly
 
-- [ ] T015 [US1] Add all FR requirements in src/service.py validation:
+- [x] T015 [US1] Add all FR requirements in src/service.py validation:
   - FR-002: Accept title string and create task with auto-generated ID
   - FR-003: Store tasks in-memory in storage.py list
   - FR-004: View tasks with ID, title, completion status
@@ -155,36 +155,36 @@ description: "Task list for Phase I – In-Memory Todo Console Application"
 
 ### Implementation for User Story 2
 
-- [ ] T016 [P] [US2] Add title validation in src/service.py:
+- [x] T016 [P] [US2] Add title validation in src/service.py:
   - Validate title is not empty after whitespace strip
   - Return (False, None, "Task title cannot be empty. Please try again.") if invalid
   - All add_task() and update_task() calls use this validation
 
-- [ ] T017 [P] [US2] Add ID existence validation in src/service.py:
+- [x] T017 [P] [US2] Add ID existence validation in src/service.py:
   - For delete_task(), mark_complete(), mark_incomplete(), update_task():
   - Check if ID exists in storage via storage.list_ids()
   - If not found, return (False, None/error_str, f"Task ID {id} not found. Available IDs: {ids_list}")
   - Allow listing of available IDs in error message
 
-- [ ] T018 [P] [US2] Add menu input validation in src/cli.py get_menu_choice():
+- [x] T018 [P] [US2] Add menu input validation in src/cli.py get_menu_choice():
   - Try to parse user input as integer
   - If parse fails (non-numeric), display "Invalid input. Please enter a number corresponding to a menu option."
   - If integer parsed but not in 1-6, display "Option {choice} does not exist. Please select 1-6."
   - On any error, prompt user to retry without crashing
 
-- [ ] T019 [P] [US2] Add ID input validation in src/cli.py prompt_for_id():
+- [x] T019 [P] [US2] Add ID input validation in src/cli.py prompt_for_id():
   - Try to parse user input as integer
   - If parse fails, display "Invalid task ID. Please enter a number."
   - Allow retry or return to menu
   - No crash on invalid input
 
-- [ ] T020 [P] [US2] Add exception handling in src/cli.py run() loop:
+- [x] T020 [P] [US2] Add exception handling in src/cli.py run() loop:
   - Wrap all user interactions in try-except to catch unexpected errors
   - Display "An unexpected error occurred. Returning to menu." (never show traceback to user)
   - Return to menu on any exception
   - Application never crashes due to invalid user input
 
-- [ ] T021 [US2] Add specific error messages for each scenario per spec.md:
+- [x] T021 [US2] Add specific error messages for each scenario per spec.md:
   - Empty title: exact message from spec (FR-009)
   - Non-existent ID: exact message with available IDs (FR-009)
   - Non-numeric menu: exact message from spec (FR-009)
@@ -208,12 +208,12 @@ description: "Task list for Phase I – In-Memory Todo Console Application"
 
 ### Implementation for User Story 3
 
-- [ ] T022 [P] [US3] Implement menu loop in src/cli.py run() method:
+- [x] T022 [P] [US3] Implement menu loop in src/cli.py run() method:
   - `while True: display_menu() → get_choice() → handle_choice()`
   - handle_choice() returns True to continue, False to exit
   - Loop exits cleanly when option 6 (Exit) selected
 
-- [ ] T023 [P] [US3] Implement handle_choice() dispatch in src/cli.py:
+- [x] T023 [P] [US3] Implement handle_choice() dispatch in src/cli.py:
   - Route option 1 → add_task flow
   - Route option 2 → delete_task flow
   - Route option 3 → update_task flow
@@ -222,23 +222,23 @@ description: "Task list for Phase I – In-Memory Todo Console Application"
   - Route option 6 → exit (return False)
   - All options except 6 return True to continue loop
 
-- [ ] T024 [P] [US3] Add menu loop continuation test:
+- [x] T024 [P] [US3] Add menu loop continuation test:
   - After each operation, verify menu reappears
   - Verify user can perform next operation without restart
   - Verify state persists (newly added task visible in next view)
 
-- [ ] T025 [P] [US3] Implement clean exit in src/cli.py:
+- [x] T025 [P] [US3] Implement clean exit in src/cli.py:
   - When option 6 selected: display "Goodbye!"
   - Return False from handle_choice() to exit loop
   - src/main.py main() returns normally
   - Application terminates (no hanging processes)
 
-- [ ] T026 [US3] Verify in-memory reset on restart:
+- [x] T026 [US3] Verify in-memory reset on restart:
   - Add task → exit application → restart application
   - Verify view_tasks shows "No tasks" (storage was recreated in main())
   - Confirm each restart creates fresh TaskStorage() instance
 
-- [ ] T027 [US3] Add state persistence tests in menu loop:
+- [x] T027 [US3] Add state persistence tests in menu loop:
   - Create 3 tasks in single session
   - Mark task 1 complete
   - Delete task 2
@@ -255,7 +255,7 @@ description: "Task list for Phase I – In-Memory Todo Console Application"
 
 ### Integration Testing
 
-- [ ] T028 [P] Run end-to-end acceptance scenario test in tests/ (optional, can be manual):
+- [x] T028 [P] Run end-to-end acceptance scenario test in tests/ (optional, can be manual):
   - Launch application
   - Add task "Buy groceries"
   - View tasks (verify [ID] [ ] Task #ID: Buy groceries)
@@ -269,26 +269,26 @@ description: "Task list for Phase I – In-Memory Todo Console Application"
   - Restart (verify empty list)
   - All without crashes
 
-- [ ] T029 [P] Verify all code standards per constitution:
+- [x] T029 [P] Verify all code standards per constitution:
   - All functions have type hints (args and return type)
   - All public methods have docstrings
   - PEP 8 compliant (4-space indents, line length ~88 or reasonable)
   - No global mutable state outside storage layer
   - Error handling: no unhandled exceptions visible to user
 
-- [ ] T030 [P] Create unit test skeletons in tests/:
+- [x] T030 [P] Create unit test skeletons in tests/:
   - test_models.py - Task dataclass tests (optional)
   - test_storage.py - TaskStorage CRUD tests (optional)
   - test_service.py - TaskService validation tests (optional)
   - test_cli.py - CLI interaction tests (optional)
   - Note: Full test implementation optional; skeletons satisfy constitution requirement for testability
 
-- [ ] T031 Verify all functional requirements implemented:
+- [x] T031 Verify all functional requirements implemented:
   - Checklist all FRs from spec.md (FR-001 through FR-013)
   - Each FR has implementation task linked
   - Each FR manually verified in end-to-end test (T028)
 
-- [ ] T032 Verify all success criteria met:
+- [x] T032 Verify all success criteria met:
   - SC-001: All 5 features work without crashes ✓ (T009-T014 + manual test T028)
   - SC-002: 10+ operations in one session without state loss ✓ (T027)
   - SC-003: 100% invalid input handling ✓ (T016-T020)
@@ -296,7 +296,7 @@ description: "Task list for Phase I – In-Memory Todo Console Application"
   - SC-005: Code understandable for 30-min Phase II extension ✓ (constitutionalcode standards T029 + design docs)
   - SC-006: Clean architecture (models, storage, service, CLI, main separated) ✓ (T004-T008)
 
-- [ ] T033 Final code review:
+- [x] T033 Final code review:
   - Check all 5 modules follow architecture from plan.md
   - Verify no business logic in CLI or Storage
   - Verify no logic in models (dataclass only)

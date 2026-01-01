@@ -84,11 +84,13 @@ class Task:
 **ID Generation Strategy**: Sequential counter in storage layer. Each new task receives ID = max(existing_ids) + 1, starting at 1.
 
 **Validation Rules**:
+
 - `title`: Must be non-empty and non-whitespace-only (strip whitespace; reject if empty after strip)
 - `id`: Must be unique; auto-generated
 - `completed`: Boolean flag (no validation needed)
 
 **State Transitions**:
+
 - Initial: `completed = False`
 - User marks complete: `completed = True`
 - User marks incomplete: `completed = False`
@@ -101,6 +103,7 @@ class Task:
 **Responsibility**: Define the Task entity with minimal logic.
 
 **Interface**:
+
 ```
 Task(id: int, title: str, completed: bool)
   - Attributes: id, title, completed
@@ -108,6 +111,7 @@ Task(id: int, title: str, completed: bool)
 ```
 
 **Key Principles**:
+
 - Dataclass definition; no methods except `__init__`, `__repr__`
 - All validation delegated to service layer
 - Immutable attributes (optional: use frozen=False to allow updates via service)
@@ -117,6 +121,7 @@ Task(id: int, title: str, completed: bool)
 **Responsibility**: Manage in-memory task collection and ID generation. Zero business logic.
 
 **Interface**:
+
 ```
 class TaskStorage:
   __init__()
@@ -150,6 +155,7 @@ class TaskStorage:
 ```
 
 **Key Principles**:
+
 - No validation (service layer handles this)
 - No business logic beyond CRUD and ID management
 - Single source of truth for task state
@@ -160,6 +166,7 @@ class TaskStorage:
 **Responsibility**: Business logic—validation, error handling, CRUD orchestration.
 
 **Interface**:
+
 ```
 class TaskService:
   __init__(storage: TaskStorage)
@@ -196,6 +203,7 @@ class TaskService:
 ```
 
 **Validation Rules**:
+
 - Title: Strip whitespace; reject if empty
 - Task ID: Check existence via storage.list_ids()
 - Return user-friendly error messages with available IDs
@@ -205,6 +213,7 @@ class TaskService:
 **Responsibility**: Menu rendering, input parsing, output formatting. Zero business logic.
 
 **Interface**:
+
 ```
 class TodoCLI:
   __init__(service: TaskService)
@@ -243,6 +252,7 @@ class TodoCLI:
 ```
 
 **Key Principles**:
+
 - No validation; service validates all inputs
 - Menu loops and retries on invalid input
 - Clear error messages with available IDs
@@ -253,6 +263,7 @@ class TodoCLI:
 **Responsibility**: Entry point and orchestration.
 
 **Interface**:
+
 ```
 def main() -> None:
     - Create TaskStorage
@@ -267,6 +278,7 @@ if __name__ == "__main__":
 ## Control Flow
 
 ### User Launches Application
+
 ```
 1. main.py: Create storage → service → CLI
 2. CLI.run() starts menu loop
@@ -277,6 +289,7 @@ if __name__ == "__main__":
 ```
 
 ### Add Task Flow
+
 ```
 1. CLI: Prompt for title
 2. Service: Validate title (non-empty, non-whitespace)
@@ -287,6 +300,7 @@ if __name__ == "__main__":
 ```
 
 ### Delete Task Flow
+
 ```
 1. CLI: Prompt for task ID
 2. CLI: Validate input is numeric
@@ -299,6 +313,7 @@ if __name__ == "__main__":
 ```
 
 ### View Tasks Flow
+
 ```
 1. CLI: Call service.list_tasks()
 2. CLI: Display tasks with status indicators
@@ -308,6 +323,7 @@ if __name__ == "__main__":
 ```
 
 ### Exit Flow
+
 ```
 1. User selects option 6 (Exit)
 2. CLI: Print "Goodbye!"
@@ -320,11 +336,13 @@ if __name__ == "__main__":
 **At Service Layer**: Validate all inputs; return (success: bool, result, message: str).
 
 **At CLI Layer**:
+
 - Get numeric input → validate is int, is 1-6 → retry on invalid
 - Get title input → pass to service → let service validate
 - Get task ID → validate is int → let service check existence
 
 **Error Messages** (per spec):
+
 - Empty title: "Task title cannot be empty. Please try again."
 - Non-existent ID: "Task ID 5 not found. Available IDs: 1, 2, 3."
 - Non-numeric menu: "Invalid input. Please enter a number corresponding to a menu option."
@@ -334,16 +352,16 @@ if __name__ == "__main__":
 
 ## Design Decisions
 
-| Decision | Choice | Rationale |
-|----------|--------|-----------|
-| Task ID Strategy | Sequential integer, auto-generated | Simple, deterministic, matches user expectations. No gaps in numbering. |
-| Storage Structure | List of Task objects | Simple, in-memory, supports iteration and ID lookup. Adequate for <1000 tasks. |
-| ID Lookup | Linear search by ID | Acceptable for <1000 tasks. Phase II can add indexing if needed. |
-| Error Handling | Service returns (success, result, message) | Decouples CLI from validation logic; allows testing service independently. |
-| Menu Choice | Numeric input 1-6 | Beginner-friendly; matches spec; easy to validate. |
-| Status Display | `[ ]` and `[X]` | Per spec; clear visual indicator; easy to parse. |
-| Module Structure | 5 separate files | Follows constitution; supports Phase II migration to API (keep storage/service, replace CLI). |
-| Testing | unittest (stdlib) | No external dependencies; testing required by constitution. |
+| Decision          | Choice                                     | Rationale                                                                                     |
+| ----------------- | ------------------------------------------ | --------------------------------------------------------------------------------------------- |
+| Task ID Strategy  | Sequential integer, auto-generated         | Simple, deterministic, matches user expectations. No gaps in numbering.                       |
+| Storage Structure | List of Task objects                       | Simple, in-memory, supports iteration and ID lookup. Adequate for <1000 tasks.                |
+| ID Lookup         | Linear search by ID                        | Acceptable for <1000 tasks. Phase II can add indexing if needed.                              |
+| Error Handling    | Service returns (success, result, message) | Decouples CLI from validation logic; allows testing service independently.                    |
+| Menu Choice       | Numeric input 1-6                          | Beginner-friendly; matches spec; easy to validate.                                            |
+| Status Display    | `[ ]` and `[X]`                            | Per spec; clear visual indicator; easy to parse.                                              |
+| Module Structure  | 5 separate files                           | Follows constitution; supports Phase II migration to API (keep storage/service, replace CLI). |
+| Testing           | unittest (stdlib)                          | No external dependencies; testing required by constitution.                                   |
 
 ## Phase II Evolution Path
 
@@ -355,12 +373,14 @@ This architecture prepares for Phase II (persistence, API, web UI) by:
 4. **Models Layer**: Can add fields (description, due_date, tags) without touching storage/service.
 
 Example Phase II refactor:
+
 - **Phase I**: `CLI → Service → Storage (in-memory list)`
 - **Phase II**: `API (FastAPI) → Service → Storage (PostgreSQL)` + keep original CLI as legacy
 
 ## Testing Strategy
 
 Each layer has independent tests:
+
 - **test_models.py**: Task dataclass initialization, attributes
 - **test_storage.py**: add, get, update, delete, mark_complete/incomplete
 - **test_service.py**: Validation, error messages, business logic
@@ -368,7 +388,7 @@ Each layer has independent tests:
 
 All tests use stdlib `unittest`; no external test dependencies.
 
-| Violation | Why Needed | Simpler Alternative Rejected Because |
-|-----------|------------|-------------------------------------|
-| [e.g., 4th project] | [current need] | [why 3 projects insufficient] |
-| [e.g., Repository pattern] | [specific problem] | [why direct DB access insufficient] |
+| Violation                  | Why Needed         | Simpler Alternative Rejected Because |
+| -------------------------- | ------------------ | ------------------------------------ |
+| [e.g., 4th project]        | [current need]     | [why 3 projects insufficient]        |
+| [e.g., Repository pattern] | [specific problem] | [why direct DB access insufficient]  |
